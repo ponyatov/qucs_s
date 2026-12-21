@@ -14,11 +14,11 @@
  *   (at your option) any later version.                                   *
  *                                                                         *
  ***************************************************************************/
-#include "resistor.h"
+#include "color.h"
 #include "extsimkernels/spicecompat.h"
 #include "extsimkernels/verilogawriter.h"
 #include "node.h"
-
+#include "resistor.h"
 
 Resistor::Resistor(bool european)
 {
@@ -120,31 +120,41 @@ void Resistor::createSymbol()
 {
   if(Props.back()->Value != "US") {
     #ifdef GOST
-    Lines.append(new qucs::Line(-30,   0,-20,   0,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line( 20,   0, 30,   0,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line(-20, -10, 20, -10,QPen(Qt::darkGreen,2)));
-    Lines.append(new qucs::Line( 20, -10, 20,  10,QPen(Qt::darkGreen,2)));
-    Lines.append(new qucs::Line( 20,  10,-20,  10,QPen(Qt::darkGreen,2)));
-    Lines.append(new qucs::Line(-20,  10,-20, -10,QPen(Qt::darkGreen,2)));
+    Lines.append(new qucs::Line(-30,  0,-20,  0,QPen(Color::Pin,2)));
+    Lines.append(new qucs::Line( 20,  0, 30,  0,QPen(Color::Pin,2)));
+    Lines.append(new qucs::Line(-20, -9, 20, -8,QPen(Color::Comp,2)));
+    Lines.append(new qucs::Line( 20, -9, 20,  8,QPen(Color::Comp,2)));
+    Lines.append(new qucs::Line( 20,  9,-20,  8,QPen(Color::Comp,2)));
+    Lines.append(new qucs::Line(-20,  9,-20, -8,QPen(Color::Comp,2)));
     #else
-    Lines.append(new qucs::Line(-18, -9, 18, -9,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line( 18, -9, 18,  9,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line( 18,  9,-18,  9,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line(-18,  9,-18, -9,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line(-30,  0,-18,  0,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line( 18,  0, 30,  0,QPen(Qt::darkBlue,2)));
+    Lines.append(new qucs::Line(-30,  0,-18,  0,QPen(Color::Pin,2)));
+    Lines.append(new qucs::Line( 18,  0, 30,  0,QPen(Color::Pin,2)));
+    Lines.append(new qucs::Line(-18, -9, 18, -9,QPen(Color::Comp,2)));
+    Lines.append(new qucs::Line( 18, -9, 18,  9,QPen(Color::Comp,2)));
+    Lines.append(new qucs::Line( 18,  9,-18,  9,QPen(Color::Comp,2)));
+    Lines.append(new qucs::Line(-18,  9,-18, -9,QPen(Color::Comp,2)));
     #endif
   }
   else {
-    Lines.append(new qucs::Line(-30,  0,-18,  0,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line(-18,  0,-15, -7,QPen(Qt::darkBlue,2, Qt::SolidLine, Qt::RoundCap)));
-    Lines.append(new qucs::Line(-15, -7, -9,  7,QPen(Qt::darkBlue,2, Qt::SolidLine, Qt::RoundCap)));
-    Lines.append(new qucs::Line( -9,  7, -3, -7,QPen(Qt::darkBlue,2, Qt::SolidLine, Qt::RoundCap)));
-    Lines.append(new qucs::Line( -3, -7,  3,  7,QPen(Qt::darkBlue,2, Qt::SolidLine, Qt::RoundCap)));
-    Lines.append(new qucs::Line(  3,  7,  9, -7,QPen(Qt::darkBlue,2, Qt::SolidLine, Qt::RoundCap)));
-    Lines.append(new qucs::Line(  9, -7, 15,  7,QPen(Qt::darkBlue,2, Qt::SolidLine, Qt::RoundCap)));
-    Lines.append(new qucs::Line( 15,  7, 18,  0,QPen(Qt::darkBlue,2, Qt::SolidLine, Qt::RoundCap)));
-    Lines.append(new qucs::Line( 18,  0, 30,  0,QPen(Qt::darkBlue,2)));
+    Lines.append(new qucs::Line(-30,  0,-18,  0,QPen(COLOR_PIN,2)));
+    Lines.append(new qucs::Line( 18,  0, 30,  0,QPen(COLOR_PIN,2)));
+    #ifdef GOST
+    Lines.append(new qucs::Line(-18,  0,-15, -7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line(-15, -7, -9,  7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line( -9,  7, -3, -7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line( -3, -7,  3,  7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line(  3,  7,  9, -7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line(  9, -7, 15,  7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line( 15,  7, 18,  0,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    #else
+    Lines.append(new qucs::Line(-18,  0,-15, -7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line(-15, -7, -9,  7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line( -9,  7, -3, -7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line( -3, -7,  3,  7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line(  3,  7,  9, -7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line(  9, -7, 15,  7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    Lines.append(new qucs::Line( 15,  7, 18,  0,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
+    #endif
   }
 
   Ports.append(new Port(-30,  0));
