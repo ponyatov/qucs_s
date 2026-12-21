@@ -136,8 +136,8 @@ void Resistor::createSymbol()
     #endif
   }
   else {
-    Lines.append(new qucs::Line(-30,  0,-18,  0,QPen(COLOR_PIN,2)));
-    Lines.append(new qucs::Line( 18,  0, 30,  0,QPen(COLOR_PIN,2)));
+    Lines.append(new qucs::Line(-30,  0,-18,  0,QPen(Color::Pin,2)));
+    Lines.append(new qucs::Line( 18,  0, 30,  0,QPen(Color::Pin,2)));
     #ifdef GOST
     Lines.append(new qucs::Line(-18,  0,-15, -7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
     Lines.append(new qucs::Line(-15, -7, -9,  7,QPen(Color::Comp,2, Qt::SolidLine, Qt::RoundCap)));
