@@ -282,11 +282,17 @@ REGISTER_COMP_1 (QObject::tr("magnetic cores"),val)
 void Module::registerModules (void) {
   unregisterModules();
 
+#ifdef GOST
+  REGISTER_LUMPED_1 (Resistor);
+#else
   REGISTER_LUMPED_2 (Resistor, info, info_us);
+#endif
   REGISTER_LUMPED_1 (Capacitor);
   REGISTER_LUMPED_1 (Inductor);
+#ifdef RF
   REGISTER_LUMPED_1 (IndQ);
   REGISTER_LUMPED_1 (CapQ);
+#endif // RF
   REGISTER_LUMPED_1 (potentiometer);
   REGISTER_LUMPED_1 (Mutual);
   REGISTER_LUMPED_1 (Mutual2);
@@ -304,7 +310,9 @@ void Module::registerModules (void) {
   //if (QucsSettings.DefaultSimulator == spicecompat::simQucsator) {
       REGISTER_LUMPED_1 (Ground);
       REGISTER_LUMPED_1 (SubCirPort);
+#ifdef RF
       REGISTER_LUMPED_1 (Gyrator);
+#endif // RF
   //}
 
   REGISTER_LUMPED_1 (iProbe);
@@ -373,6 +381,7 @@ void Module::registerModules (void) {
   REGISTER_PROBE_1 (iProbe);
   REGISTER_PROBE_1 (vProbe);
 
+  #ifdef RF
   // RF devices except transmission line
   REGISTER_RF_COMP_1 (IndQ);
   REGISTER_RF_COMP_1 (CapQ);
@@ -390,6 +399,10 @@ void Module::registerModules (void) {
   REGISTER_RF_COMP_1 (Hybrid);
   REGISTER_RF_COMP_1 (RFedd);
   REGISTER_RF_COMP_1 (RFedd2P);
+
+  #endif // RF
+
+  #ifdef RF
 
   // transmission lines
   //if (QucsSettings.DefaultSimulator == spicecompat::simQucsator) {
@@ -427,6 +440,7 @@ void Module::registerModules (void) {
       REGISTER_TRANS_1 (UDRCTL_SPICE);
   //}
 
+#endif // RF
 
   // nonlinear components
   //if (QucsSettings.DefaultSimulator == spicecompat::simQucsator) {

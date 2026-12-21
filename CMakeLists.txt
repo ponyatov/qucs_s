@@ -47,6 +47,18 @@ message(STATUS "Qt Version: " ${QT_VERSION})
 add_definitions(${QT_DEFINITIONS})
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+    include(CheckCXXCompilerFlag)
+    check_cxx_compiler_flag("-march=native" COMPILER_SUPPORTS_MARCH_NATIVE)
+    if(COMPILER_SUPPORTS_MARCH_NATIVE)
+        add_compile_options(-march=native)
+    endif()
+    check_cxx_compiler_flag("-mtune=native" COMPILER_SUPPORTS_MTUNE_NATIVE)
+    if(COMPILER_SUPPORTS_MTUNE_NATIVE)
+        add_compile_options(-mtune=native)
+    endif()
+endif()
+
 if(NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_compile_definitions(QT_NO_DEBUG_OUTPUT)
 endif()
@@ -66,6 +78,8 @@ add_subdirectory( qucs-powercombining )
 endif(WITH_QUCS_TOOLS)
 
 if(WITH_RF_EXTENSIONS)
+
+add_compile_definitions(RF)
 
 if(EXISTS ${CMAKE_SOURCE_DIR}/qucs-s-spar-viewer/CMakeLists.txt)
     add_subdirectory( qucs-s-spar-viewer )
@@ -109,6 +123,10 @@ endif(WITH_TRANSLATIONS)
 if(WITH_EXAMPLES)
 install(DIRECTORY "examples" DESTINATION "share/${QUCS_NAME}")
 endif(WITH_EXAMPLES)
+
+if(WITH_GOST)
+add_compile_definitions(GOST)
+endif(WITH_GOST)
 
 install(FILES contrib/io.github.ra3xdh.qucs_s.metainfo.xml DESTINATION ${CMAKE_INSTALL_PREFIX}/share/metainfo)
 

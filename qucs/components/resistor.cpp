@@ -120,12 +120,21 @@ QString Resistor::va_code()
 void Resistor::createSymbol()
 {
   if(Props.back()->Value != "US") {
+    #ifdef GOST
+    Lines.append(new qucs::Line(-20, -10, 20, -10,QPen(Qt::darkBlue,2)));
+    Lines.append(new qucs::Line( 20, -10, 20,  10,QPen(Qt::darkBlue,2)));
+    Lines.append(new qucs::Line( 20,  10,-20,  10,QPen(Qt::darkBlue,2)));
+    Lines.append(new qucs::Line(-20,  10,-20, -10,QPen(Qt::darkBlue,2)));
+    Lines.append(new qucs::Line(-30,   0,-20,   0,QPen(Qt::darkGreen,2)));
+    Lines.append(new qucs::Line( 20,   0, 30,   0,QPen(Qt::darkGreen,2)));
+    #else
     Lines.append(new qucs::Line(-18, -9, 18, -9,QPen(Qt::darkBlue,2)));
     Lines.append(new qucs::Line( 18, -9, 18,  9,QPen(Qt::darkBlue,2)));
     Lines.append(new qucs::Line( 18,  9,-18,  9,QPen(Qt::darkBlue,2)));
     Lines.append(new qucs::Line(-18,  9,-18, -9,QPen(Qt::darkBlue,2)));
     Lines.append(new qucs::Line(-30,  0,-18,  0,QPen(Qt::darkBlue,2)));
     Lines.append(new qucs::Line( 18,  0, 30,  0,QPen(Qt::darkBlue,2)));
+    #endif
   }
   else {
     Lines.append(new qucs::Line(-30,  0,-18,  0,QPen(Qt::darkBlue,2)));

@@ -65,6 +65,7 @@ AboutDialog::AboutDialog(QWidget *parent)
      "Iwbnwif Yiw - " + tr("Refactoring, general improvements"),
      "Thomas Zecha - " + tr("Microelectronics PDK support"),
      "Torleif Skår - " + tr("General improvements"),
+     "Dmitry Ponyatov - " + tr("Hobby & school adaptation (+GOST)")
   }};
   currAuths = {{
     "Guilherme Brondani Torri - " + tr("GUI programmer, Verilog-A dynamic loader"),
@@ -269,5 +270,3 @@ bool AboutDialog::eventFilter(QObject *obj, QEvent *event) {
     return QDialog::eventFilter(obj, event);
   }
 }
-
-
