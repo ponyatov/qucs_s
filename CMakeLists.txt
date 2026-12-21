@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 PROJECT(qucs-suite CXX)
 
-set(QUCS_NAME "qucs-s")
+set(QUCS_NAME "qux")
 
 # Prohibit in-source builds
 if("${CMAKE_BINARY_DIR}" STREQUAL "${CMAKE_SOURCE_DIR}")
@@ -54,14 +54,18 @@ endif()
 enable_testing()
 
 add_subdirectory( qucs )
+if(WITH_QUCS_TOOLS)
+add_subdirectory( library )
 #add_subdirectory( converter )
 add_subdirectory( qucs-activefilter )
 add_subdirectory( qucs-attenuator )
 #add_subdirectory( qucs-doc )
 add_subdirectory( qucs-filter )
-add_subdirectory( library )
 add_subdirectory( qucs-transcalc )
 add_subdirectory( qucs-powercombining )
+endif(WITH_QUCS_TOOLS)
+
+if(WITH_RF_EXTENSIONS)
 
 if(EXISTS ${CMAKE_SOURCE_DIR}/qucs-s-spar-viewer/CMakeLists.txt)
     add_subdirectory( qucs-s-spar-viewer )
@@ -93,13 +97,18 @@ else()
 	message("Smith Chart submodule not found. Please update submodules")
 endif()
 
+endif(WITH_RF_EXTENSIONS)
 
+if(WITH_TRANSLATIONS)
 IF (UPDATE_TRANSLATIONS)
   file(GLOB_RECURSE FILES_TO_TRANSLATE "*.cpp" "*.h" "*.ui")
 ENDIF (UPDATE_TRANSLATIONS)
 add_subdirectory( translations )
+endif(WITH_TRANSLATIONS)
 
+if(WITH_EXAMPLES)
 install(DIRECTORY "examples" DESTINATION "share/${QUCS_NAME}")
+endif(WITH_EXAMPLES)
 
 install(FILES contrib/io.github.ra3xdh.qucs_s.metainfo.xml DESTINATION ${CMAKE_INSTALL_PREFIX}/share/metainfo)
 
@@ -113,5 +122,3 @@ configure_file(
 
 add_custom_target(uninstall
     COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/uninstall.cmake)
-
-
