@@ -74,7 +74,7 @@ QString spicecompat::normalize_value(QString Value)
         s = "{" + s + "}";
     }
 
-    return s.toUpper();
+    return s;//.toUpper();
 }
 
 /*!

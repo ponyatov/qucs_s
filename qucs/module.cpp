@@ -213,6 +213,10 @@ registerComponent (cat, &val::inf1)
   registerComponent (cat, &val::inf2); \
   registerComponent (cat, &val::inf3)
 
+#ifdef GOST
+#define REGISTER_MINIMAL_1(val) \
+  REGISTER_COMP_1 (QObject::tr("minimal"),val)
+#endif // GOST
 #define REGISTER_LUMPED_1(val) \
   REGISTER_COMP_1 (QObject::tr("lumped components"),val)
 #define REGISTER_LUMPED_2(val,inf1,inf2) \
@@ -281,6 +285,16 @@ REGISTER_COMP_1 (QObject::tr("magnetic cores"),val)
 // any new component.
 void Module::registerModules (void) {
   unregisterModules();
+
+REGISTER_MINIMAL_1 (Ground);
+REGISTER_MINIMAL_1 (SubCirPort);
+REGISTER_MINIMAL_1 (Resistor);
+REGISTER_MINIMAL_1 (Capacitor);
+REGISTER_MINIMAL_1 (Inductor);
+REGISTER_MINIMAL_1 (iProbe);
+REGISTER_MINIMAL_1 (vProbe);
+REGISTER_MINIMAL_1 (Volt_dc);
+REGISTER_MINIMAL_1 (Ampere_dc);
 
 #ifdef GOST
   REGISTER_LUMPED_1 (Resistor);

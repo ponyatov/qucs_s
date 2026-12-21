@@ -1824,7 +1824,7 @@ bool QucsApp::gotoPage(const QString& Name, bool reloadPage)
   return true;
 }
 
-QString lastDirOpenSave; // to remember last directory and file
+QString lastDirOpenSave=QDir::homePath() + QDir::toNativeSeparators("/el/qucs"); // to remember last directory and file
 
 // --------------------------------------------------------------
 void QucsApp::slotFileOpen()
@@ -1915,7 +1915,7 @@ bool QucsApp::saveAs()
     Info.setFile(s);
     if(s.isEmpty()) {   // which is default directory ?
       if(ProjName.isEmpty()) {
-        if(lastDirOpenSave.isEmpty())  s = QDir::homePath();
+        if(lastDirOpenSave.isEmpty())  s = QDir::homePath() + QDir::toNativeSeparators("/el/qucs");
         else  s = lastDirOpenSave;
       }
       else s = QucsSettings.QucsWorkDir.path();

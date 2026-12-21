@@ -69,7 +69,7 @@
 tQucsSettings QucsSettings;
 
 QucsApp *QucsMain = nullptr;  // the Qucs application itself
-QString lastDir;    // to remember last directory for several dialogs
+QString lastDir=QDir::homePath() + QDir::toNativeSeparators("/el/qucs");    // to remember last directory for several dialogs
 QStringList qucsPathList;
 VersionTriplet QucsVersion; // Qucs version string
 

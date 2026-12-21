@@ -27,8 +27,12 @@ Resistor::Resistor(bool european)
   Property::Builder b;
 
   b.visible().simulator(spicecompat::simAll);
-  Props.append(b.property("R", "1 kOhm",
+  Props.append(b.property("R", "1k",
     QObject::tr("ohmic resistance in Ohms")));
+
+  b.hidden().simulator(spicecompat::simAll);
+  Props.append(b.property("W", "0.125",
+    QObject::tr("power in Watts")));
 
   b.hidden().simulator(spicecompat::simQucsator);
   Props.append(b.property("Temp", "26.85",
@@ -79,11 +83,11 @@ QString Resistor::spice_netlist(spicecompat::SpiceDialect dialect /* = spicecomp
 
     if (dialect != spicecompat::CDL)
     {
-        if (!Tc1.isEmpty()) {
+        if (!Tc1.isEmpty()&&Tc1!="0.0") {
             s += " tc1=" + Tc1;
         }
 
-        if (!Tc2.isEmpty()) {
+        if (!Tc2.isEmpty()&&Tc2!="0.0") {
             s += " tc2=" + Tc2;
         }
     }
@@ -121,12 +125,12 @@ void Resistor::createSymbol()
 {
   if(Props.back()->Value != "US") {
     #ifdef GOST
-    Lines.append(new qucs::Line(-20, -10, 20, -10,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line( 20, -10, 20,  10,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line( 20,  10,-20,  10,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line(-20,  10,-20, -10,QPen(Qt::darkBlue,2)));
-    Lines.append(new qucs::Line(-30,   0,-20,   0,QPen(Qt::darkGreen,2)));
-    Lines.append(new qucs::Line( 20,   0, 30,   0,QPen(Qt::darkGreen,2)));
+    Lines.append(new qucs::Line(-30,   0,-20,   0,QPen(Qt::darkBlue,2)));
+    Lines.append(new qucs::Line( 20,   0, 30,   0,QPen(Qt::darkBlue,2)));
+    Lines.append(new qucs::Line(-20, -10, 20, -10,QPen(Qt::darkGreen,2)));
+    Lines.append(new qucs::Line( 20, -10, 20,  10,QPen(Qt::darkGreen,2)));
+    Lines.append(new qucs::Line( 20,  10,-20,  10,QPen(Qt::darkGreen,2)));
+    Lines.append(new qucs::Line(-20,  10,-20, -10,QPen(Qt::darkGreen,2)));
     #else
     Lines.append(new qucs::Line(-18, -9, 18, -9,QPen(Qt::darkBlue,2)));
     Lines.append(new qucs::Line( 18, -9, 18,  9,QPen(Qt::darkBlue,2)));
