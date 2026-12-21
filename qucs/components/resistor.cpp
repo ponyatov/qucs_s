@@ -81,15 +81,10 @@ QString Resistor::spice_netlist(spicecompat::SpiceDialect dialect /* = spicecomp
 
     s += QStringLiteral(" %1").arg(spicecompat::normalize_value(Props.at(0)->Value));
 
-    if (dialect != spicecompat::CDL)
-    {
-        if (!Tc1.isEmpty()&&Tc1!="0.0") {
-            s += " tc1=" + Tc1;
-        }
+    if (dialect != spicecompat::CDL) {
+        if (!Tc1.isEmpty() && Tc1 != "0.0") { s += " tc1=" + Tc1; }
 
-        if (!Tc2.isEmpty()&&Tc2!="0.0") {
-            s += " tc2=" + Tc2;
-        }
+        if (!Tc2.isEmpty() && Tc2 != "0.0") { s += " tc2=" + Tc2; }
     }
 
     s += QStringLiteral(" \n");
