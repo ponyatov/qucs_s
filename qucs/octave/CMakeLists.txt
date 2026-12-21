@@ -7,4 +7,3 @@ loadQucsVariable.m	plotFFT.m		showQucsDataSet.m
 )
 
 INSTALL(FILES ${BASICS} DESTINATION share/${QUCS_NAME}/octave/)
-

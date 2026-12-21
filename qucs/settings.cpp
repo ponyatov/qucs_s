@@ -52,7 +52,13 @@ void settingsManager::initDefaults()
     m_Defaults["GridColor"] = QColor(qRgb(25, 25, 25));
     m_Defaults["DefaultGraphLineWidth"] = "1";
     m_Defaults["maxUndo"] = 20;
+
+#ifdef GOST
+    m_Defaults["QucsHomeDir"] = QDir::homePath() + QDir::toNativeSeparators("/el/qucs");
+    m_Defaults["Editor"] = "code";
+#else
     m_Defaults["QucsHomeDir"] = QDir::homePath() + QDir::toNativeSeparators("/QucsWorkspace");
+#endif
 
 #ifdef Q_OS_WIN
     m_Defaults["NgspiceExecutable"] = "ngspice_con.exe";

@@ -15,6 +15,10 @@ cmake_policy(VERSION 3.10)
 
 SET(QUCS_NAME "${PROJECT_NAME}")
 
+if(WITH_GOST)
+add_compile_definitions(GOST)
+endif(WITH_GOST)
+
 # use top VERSION file
 file (STRINGS ${PROJECT_SOURCE_DIR}/../VERSION QUCS_VERSION)
 
@@ -131,8 +135,8 @@ ADD_SUBDIRECTORY( magnetics )
 ADD_SUBDIRECTORY( diagrams )
 ADD_SUBDIRECTORY( dialogs )
 ADD_SUBDIRECTORY( geometry )
-ADD_SUBDIRECTORY( octave )
-ADD_SUBDIRECTORY( python )
+# ADD_SUBDIRECTORY( octave )
+# ADD_SUBDIRECTORY( python )
 ADD_SUBDIRECTORY( paintings )
 ADD_SUBDIRECTORY( extsimkernels )
 ADD_SUBDIRECTORY( spicecomponents )
@@ -355,6 +359,3 @@ INSTALL( FILES ${SCRIPTS} PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ
 # And then there's ways to customize this as well
 #set(CPACK_BINARY_DRAGNDROP ON)
 #include(CPack)
-
-
-
